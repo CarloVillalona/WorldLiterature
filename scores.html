@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>My Scores · HUM 3000 World Literature</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#5c0f1c;--plum-2:#7a1a2b;--marigold:#f2b705;--gold-soft:#fbf3dc;--ink:#231a1c;--muted:#6b5b5e;--line:#e7dcd6;--bg:#fffdf9;--ok:#2e7d4f;--warn:#a05a00;--bad:#b00020;
+--head:"Source Serif 4",Georgia,serif;--display:"Public Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--head);font-size:18px;line-height:1.55}
+a{color:var(--plum)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+.top{background:var(--plum);color:#fff;font-family:var(--display)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
+.top a{color:#fff;text-decoration:none;font-weight:600}
+.top .brand{font-weight:700;font-size:19px}
+.hero{background:linear-gradient(180deg,#4a0b16,#5c0f1c);color:#fff;text-align:center;padding:38px 0 34px;border-bottom:4px solid var(--marigold)}
+.hero .code{font-family:"Cinzel",Georgia,serif;letter-spacing:.38em;padding-left:.38em;color:#fbe7a6;font-weight:700;margin:0;font-size:15px}
+.hero h1{margin:6px 0 4px;font-family:"Cinzel",Georgia,serif;font-weight:700;font-size:clamp(2rem,5vw,3rem);
+  background:linear-gradient(180deg,#fff6d6,#f7d77b 45%,#d79a1c 70%,#fbe3a0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:#f6e6e8;font-style:italic}
+main{padding:34px 0 70px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+form.card{max-width:520px;margin:0 auto}
+label{display:block;font-family:var(--display);font-weight:600;font-size:15px;margin:14px 0 6px}
+input{width:100%;font:inherit;font-family:var(--display);font-size:17px;padding:11px 13px;border:1px solid #cdbdb6;border-radius:10px;background:#fff}
+input:focus{outline:3px solid rgba(242,183,5,.5);border-color:var(--plum)}
+#code{text-transform:uppercase;letter-spacing:.2em}
+.btn{display:inline-block;margin-top:18px;font-family:var(--display);font-weight:700;font-size:16px;border:0;border-radius:999px;padding:12px 26px;background:var(--marigold);color:#2b1a00;cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;border:2px solid var(--plum);color:var(--plum);padding:9px 20px;margin:0}
+.hint{font-family:var(--display);font-size:14px;color:var(--muted);margin:8px 0 0}
+.err{margin-top:14px;padding:10px 14px;border-radius:10px;background:#fdecee;color:var(--bad);font-family:var(--display);font-size:15px;display:none}
+.privacy{max-width:520px;margin:18px auto 0;font-family:var(--display);font-size:14px;color:var(--muted)}
+.hello{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.hello h2{margin:0;font-size:1.7rem}
+.hello .asof{font-family:var(--display);font-size:14px;color:var(--muted)}
+.msg{background:var(--gold-soft);border-left:4px solid var(--marigold);padding:12px 16px;border-radius:8px;margin-bottom:18px;font-family:var(--display);font-size:16px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:26px}
+.big .card{position:relative}
+.big .lbl{font-family:var(--display);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.big .num{font-family:var(--head);font-weight:700;font-size:2.8rem;line-height:1.1;color:var(--plum);margin:4px 0}
+.big .num small{font-size:1.1rem;color:var(--muted);font-weight:600;margin-left:6px}
+.pill{display:inline-block;font-family:var(--display);font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px}
+.pill.run{background:#fff1d6;color:var(--warn)}.pill.done{background:#e3f3e9;color:var(--ok)}.pill.proj{background:#efe7f6;color:#5b2a86}.pill.low{background:#fdecee;color:var(--bad)}
+.big p{margin:8px 0 0;font-family:var(--display);font-size:14.5px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{font-family:var(--display);font-weight:600;font-size:15px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.comps{display:grid;gap:10px;margin-bottom:16px}
+.comp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 76px;gap:12px;align-items:center;font-family:var(--display);font-size:15px}
+.comp small{display:block;color:var(--muted);font-size:13px}
+.track{height:10px;background:#f1e8e3;border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--plum-2),var(--marigold));border-radius:99px}
+.comp .v{text-align:right;font-weight:700}
+.termline{font-family:var(--display);font-size:15px;color:var(--muted);margin:4px 0 18px}
+table{width:100%;border-collapse:collapse;font-family:var(--display);font-size:15px}
+th{text-align:left;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--line);padding:8px 6px}
+td{border-bottom:1px solid var(--line);padding:10px 6px;vertical-align:top}
+td.sc{white-space:nowrap;font-weight:700;text-align:right;width:90px}
+td.sc.na{font-weight:500;color:var(--muted)}
+.cmp{display:block;font-size:12.5px;color:var(--muted)}
+.fb{margin-top:6px;background:var(--gold-soft);border-radius:8px;padding:8px 10px;font-family:var(--head);font-size:16px;line-height:1.45}
+.fb b{font-family:var(--display);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--plum);display:block}
+.how{margin-top:26px}
+.how summary{cursor:pointer;font-family:var(--display);font-weight:700}
+.how p,.how li{font-family:var(--display);font-size:15px;color:#3d3133}
+footer{border-top:1px solid var(--line);padding:24px 0;font-family:var(--display);font-size:14px;color:var(--muted)}
+@media (max-width:640px){.card{padding:18px 16px}.comp{grid-template-columns:1fr 64px}.comp .track{grid-column:1/-1;order:3}td.sc{width:auto;padding-right:0}td.sc.na{white-space:normal;font-size:13.5px;max-width:80px}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <a class="brand" href="./">HUM 3000</a>
+  <a href="./">← Back to the course site</a>
+</div></div>
+
+<header class="hero">
+  <p class="code">HUM 3000 · WORLD LITERATURE</p>
+  <h1>My Scores</h1>
+  <p>Your scores, your professor's feedback, and your running grade</p>
+</header>
+
+<main><div class="wrap">
+
+  <section id="login">
+    <form class="card" id="f" autocomplete="off">
+      <label for="sn">Student number</label>
+      <input id="sn" name="sn" inputmode="text" autocomplete="username" required>
+      <label for="code">Access code</label>
+      <input id="code" name="code" maxlength="12" autocomplete="off" required>
+      <p class="hint">Your professor sends you your own 6-character code privately on MS Teams. Keep it to yourself.</p>
+      <button class="btn" id="go" type="submit">Show my scores</button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+    <p class="privacy">Only you can see your scores with your code. Nothing you type here is saved on this page. Lost your code? Message your professor on MS Teams for a new one.</p>
+  </section>
+
+  <section id="out" hidden></section>
+
+</div></main>
+
+<footer><div class="wrap">HUM 3000 World Literature · UPHSD Molino Campus · 2nd Semester, AY 2026–2027. Scores shown here are for your guidance. Your official grades are the ones submitted to the Registrar.</div></footer>
+
+<script>
+var API = '%%SCORES_API_URL%%';
+
+(function(){
+  var f=document.getElementById('f'), go=document.getElementById('go'), err=document.getElementById('err');
+  var login=document.getElementById('login'), out=document.getElementById('out');
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function pct(x){return x==null?'—':(Math.round(x*100)/100).toFixed(2).replace(/\.00$/,'')+'%'}
+  function showErr(m){err.textContent=m;err.style.display='block'}
+
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); err.style.display='none';
+    var sn=document.getElementById('sn').value.trim(), code=document.getElementById('code').value.trim();
+    if(!sn||!code){showErr('Enter your student number and access code.');return}
+    if(API.indexOf('%%')===0){showErr('The score page is not connected yet. Please check again later.');return}
+    go.disabled=true; go.textContent='Checking…';
+    fetch(API+'?sn='+encodeURIComponent(sn)+'&code='+encodeURIComponent(code),{method:'GET',redirect:'follow'})
+      .then(function(r){return r.json()})
+      .then(function(d){ if(!d.ok){showErr(d.error||'Something went wrong.');return} render(d); })
+      .catch(function(){showErr('Could not reach the score service. Check your connection and try again.')})
+      .then(function(){go.disabled=false; go.textContent='Show my scores';});
+  });
+
+  function statusPill(t){
+    if(t.status==='complete') return '<span class="pill done">Complete</span>';
+    if(t.status==='running') return '<span class="pill run">In progress</span>';
+    return '<span class="pill">No scores yet</span>';
+  }
+
+  function render(d){
+    var terms=d.terms||[], shown=terms.filter(function(t){return t.grade!==null});
+    var cur=shown.length?shown[shown.length-1]:terms[terms.length-1];
+    var h='';
+    h+='<div class="hello"><div><h2>Hi, '+esc(d.firstName)+'</h2><div class="asof">Up to date as of '+esc(d.asOf)+'</div></div>'+
+       '<button class="btn ghost" type="button" id="bye">Sign out</button></div>';
+    if(d.message) h+='<div class="msg">'+esc(d.message)+'</div>';
+
+    h+='<div class="big">';
+    if(cur){
+      h+='<div class="card"><div class="lbl">'+esc(cur.name)+' term grade</div>'+
+         '<div class="num">'+pct(cur.grade)+(cur.equivalent?'<small>'+esc(cur.equivalent)+'</small>':'')+'</div>'+statusPill(cur)+
+         '<p>'+(cur.status==='complete'?'Class standing (70%) and the '+esc(cur.name)+' exam (30%) are both recorded.'
+            :cur.status==='running'?'Based on your class standing so far. The '+esc(cur.name)+' exam is not recorded yet, so this assumes you score at the same level on it.'
+            :'Nothing has been graded yet for this term.')+'</p></div>';
+    }
+    var s=d.semester;
+    if(s){
+      var low=!s.passed;
+      h+='<div class="card"><div class="lbl">'+(s.status==='final'?'Semester grade':'Projected semester grade')+'</div>'+
+         '<div class="num">'+pct(s.grade)+(s.equivalent?'<small>'+esc(s.equivalent)+'</small>':'')+'</div>'+
+         (s.status==='final'?'<span class="pill done">Final</span>':'<span class="pill proj">Projected</span>')+
+         (low?' <span class="pill low">Below '+esc(d.passing)+'%</span>':'')+
+         '<p>'+(s.status==='final'?'The average of your Prelim, Midterm and Final term grades.'
+            :'The average of the terms graded so far ('+esc(s.basedOn.join(', '))+'). It assumes you keep performing at the same level for the rest of the semester. Passing is '+esc(d.passing)+'%.')+'</p></div>';
+    }
+    h+='</div>';
+
+    h+='<div class="tabs" role="tablist">';
+    terms.forEach(function(t,i){h+='<button type="button" role="tab" data-i="'+i+'" aria-selected="'+(t===cur)+'">'+esc(t.name)+'</button>'});
+    h+='</div><div id="term"></div>';
+
+    h+='<details class="how card"><summary>How your grade is computed</summary>'+
+       '<ul><li>Each term: <b>class standing 70%</b> + <b>major exam 30%</b>.</li>'+
+       '<li>Class standing: performance-based tasks 50%, recitation, participation and seatwork 30%, attendance and assignments 20%.</li>'+
+       '<li>Each part is the total of your scores divided by the total possible, counting only what has been graded so far. A blank means not graded yet. A 0 means not submitted.</li>'+
+       '<li>The semester grade is the average of the three term grades. Passing is '+esc(d.passing)+'%.</li></ul>'+
+       '<p>See a score that looks wrong? Message your professor on MS Teams with the item name.</p></details>';
+
+    out.innerHTML=h; login.hidden=true; out.hidden=false; window.scrollTo(0,0);
+    document.getElementById('bye').onclick=function(){out.innerHTML='';out.hidden=true;login.hidden=false;document.getElementById('code').value='';};
+    var tabs=[].slice.call(out.querySelectorAll('.tabs button'));
+    tabs.forEach(function(b){b.onclick=function(){tabs.forEach(function(x){x.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');term(terms[+b.dataset.i])}});
+    term(cur);
+  }
+
+  function term(t){
+    var box=document.getElementById('term'); if(!t){box.innerHTML='';return}
+    var h='<div class="card"><div class="comps">';
+    t.components.forEach(function(c){
+      h+='<div class="comp"><span>'+esc(c.name)+' <small>'+Math.round(c.weight*100)+'% of class standing · '+c.graded+' of '+c.total+' graded</small></span>'+
+         '<span class="track"><i style="width:'+(c.pct==null?0:Math.min(100,c.pct))+'%"></i></span><span class="v">'+pct(c.pct)+'</span></div>';
+    });
+    h+='</div><p class="termline">Class standing: <b>'+pct(t.classStanding)+'</b> · '+esc(t.name)+' exam: <b>'+(t.exam==null?'not yet recorded':pct(t.exam))+'</b> · Term grade: <b>'+pct(t.grade)+'</b> '+statusPill(t)+'</p>';
+    h+='<table><thead><tr><th>Item</th><th style="text-align:right">Score</th></tr></thead><tbody>';
+    t.items.forEach(function(it){
+      h+='<tr><td>'+esc(it.name)+'<span class="cmp">'+esc(it.component)+'</span>'+
+         (it.feedback?'<div class="fb"><b>Feedback</b>'+esc(it.feedback)+'</div>':'')+'</td>'+
+         (it.score==null?'<td class="sc na">Not yet graded</td>':'<td class="sc">'+esc(it.score)+' / '+esc(it.max)+'</td>')+'</tr>';
+    });
+    h+='</tbody></table></div>';
+    box.innerHTML=h;
+  }
+})();
+</script>
+</body>
+</html>
