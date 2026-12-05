@@ -16,6 +16,10 @@ var COMPONENTS = {
 };
 var MAX_FAILS = 5;          // wrong attempts allowed per student number...
 var LOCK_SECONDS = 900;     // ...before a 15-minute lockout
+var GRADEBOOK_ID = '1wTMdMZI9Th8MHv_roIchyArrDJjz00PrYc7BC3O79m4';
+
+// A web app has no "active" spreadsheet, so open the gradebook by its ID.
+function book_() { return SpreadsheetApp.getActive() || SpreadsheetApp.openById(GRADEBOOK_ID); }
 
 /* ---------------- Web app ---------------- */
 
@@ -25,6 +29,7 @@ function doGet(e) {
   try {
     out = lookup_(String(p.sn || ''), String(p.code || ''));
   } catch (err) {
+    console.error(err && err.stack || err);
     out = { ok: false, error: 'The score page is having trouble right now. Please try again later.' };
   }
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
@@ -41,7 +46,7 @@ function lookup_(snRaw, codeRaw) {
     return { ok: false, error: 'Too many wrong attempts. Wait 15 minutes and try again, or message your professor on MS Teams.' };
   }
 
-  var ss = SpreadsheetApp.getActive();
+  var ss = SpreadsheetApp.openById(GRADEBOOK_ID);
   var settings = readSettings_(ss);
   if (!settings.release) {
     return { ok: false, error: 'Scores are not open for viewing right now. Please check again later.' };
