@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Carlo S. Villalona, LPT, PhD">
+<meta name="robots" content="noindex">
+<meta name="description" content="Class site for HUM 3000 World Literature, UPHSD Molino Campus, 2nd Semester AY 2026–2027.">
+<title>Module tasks · HUM 3000 World Literature</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@700;900&family=Public+Sans:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#5c0f1c;        /* hero and footer ground */
+  --plum-2:#74182a;
+  --ink:#241517;
+  --muted:#6a5759;
+  --paper:#ffffff;
+  --card:#ffffff;
+  --line:#e7d8d6;
+  --marigold:#f2b705;    /* live sessions, primary actions */
+  --teal-soft:#f8efee;   /* pale maroon tint for notes */
+  --gold-soft:#fdf1cf;
+  --display:"Public Sans",system-ui,sans-serif;
+  --head:"Source Serif 4",Georgia,serif;
+  --body:"Source Serif 4",Georgia,serif;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.12;margin:0;letter-spacing:-.012em}
+p{margin:0 0 1em}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--marigold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:20;background:rgba(92,15,28,.97);backdrop-filter:blur(8px);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:14px;height:56px}
+.nav .brand{font-family:var(--display);font-weight:700;text-decoration:none;white-space:nowrap}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav li a{display:block;padding:7px 9px;border-radius:999px;font-family:var(--display);font-size:14px;text-decoration:none;color:#f4e0dd;white-space:nowrap}
+.nav li a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.nav li a.on{background:var(--marigold);color:var(--plum)}
+
+/* ---------- hero ---------- */
+.hero{background:var(--plum);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:64px}
+.hero .course{font-family:var(--display);font-size:16px;color:#f1d9d6;margin-bottom:22px}
+.hero .course b{color:var(--marigold);font-weight:700}
+.hero h1{font-size:clamp(2.4rem,5vw,3.9rem);font-weight:700;letter-spacing:-.02em}
+.hero h1 span{display:block}
+.hero h1 .l2{color:var(--marigold)}
+.hero .lede{font-size:1.15rem;color:#f8eae8;max-width:34em;margin:26px 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font-family:var(--display);font-weight:700;font-size:16px;text-decoration:none;padding:13px 22px;border-radius:999px;border:2px solid transparent;cursor:pointer}
+.btn.solid{background:var(--marigold);color:var(--plum)}
+.btn.solid:hover{background:#ffc933}
+.btn.ghost{border-color:rgba(255,255,255,.4);color:#fff}
+.btn.ghost:hover{border-color:#fff}
+.btn.dark{background:var(--plum);color:#fff}
+.btn.dark:hover{background:var(--plum-2)}
+.btn.line{border-color:var(--plum);color:var(--plum);background:transparent}
+.btn.line:hover{background:var(--plum);color:#fff}
+
+.onion{width:100%;max-width:440px;justify-self:end}
+.onion text{font-family:var(--display);font-size:13px;fill:#fff}
+.onion .cap{font-size:12px;fill:#f1d9d6}
+.onion circle{transform-origin:220px 220px;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.onion circle:nth-of-type(2){animation-delay:.08s}
+.onion circle:nth-of-type(3){animation-delay:.16s}
+.onion circle:nth-of-type(4){animation-delay:.24s}
+.onion circle:nth-of-type(5){animation-delay:.32s}
+@keyframes grow{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.onion circle{animation:none}html{scroll-behavior:auto}}
+
+.notice{background:var(--gold-soft);border-bottom:1px solid #ecd48a;color:var(--ink)}
+.notice .wrap{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding-top:16px;padding-bottom:16px;font-size:16.5px;line-height:1.45}
+.notice strong{font-family:var(--display);color:var(--plum)}
+.facts{background:var(--plum-2);color:#fff;border-top:4px solid var(--marigold)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.facts div{padding:22px 20px 22px 0;border-right:1px solid rgba(255,255,255,.14);margin-right:20px}
+.facts div:last-child{border:0;margin:0}
+.facts dt{font-family:var(--display);font-size:14px;color:#f1d9d6;margin-bottom:4px}
+.facts dd{margin:0;font-family:var(--display);font-weight:600;font-size:17px;line-height:1.3}
+dl{margin:0}
+
+/* ---------- sections ---------- */
+section{padding:84px 0 12px}
+.head{max-width:44em;margin-bottom:34px}
+.head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:700;margin-bottom:12px}
+.head p{color:var(--muted);margin:0}
+h3{font-size:1.3rem;font-weight:700}
+.tag{display:inline-block;font-family:var(--display);font-size:13.5px;font-weight:700;padding:3px 11px;border-radius:999px;line-height:1.5}
+.tag.live{background:var(--marigold);color:var(--plum)}
+.tag.self{background:#fff;color:var(--plum);box-shadow:inset 0 0 0 1.5px var(--plum)}
+.tag.due{background:var(--plum);color:#fff}
+.tag.a{background:var(--gold-soft);color:var(--plum)}
+.tag.b{background:var(--gold-soft);color:var(--plum)}
+.tag.c{background:var(--gold-soft);color:var(--plum)}
+
+/* start here */
+.start{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}
+.doc{box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;text-decoration:none;transition:border-color .15s,transform .15s}
+.doc:hover{border-color:var(--plum);transform:translateY(-2px)}
+.doc h3{margin-bottom:8px}
+.doc p{font-size:16px;color:var(--muted);margin:0 0 18px}
+.doc .go{margin-top:auto;font-family:var(--display);font-weight:700;font-size:15px;color:var(--plum);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--marigold);text-decoration-thickness:2px}
+.doc.first{grid-row:span 2;background:var(--plum);color:#fff;border-color:var(--plum);justify-content:flex-end;min-height:300px}
+.doc.first h3{font-size:2rem}
+.doc.first p{color:#f4e0dd;font-size:17px}
+.doc.first .go{color:var(--marigold)}
+.doc.first .n{font-family:var(--display);font-size:15px;color:var(--marigold);margin-bottom:auto}
+
+/* schedule */
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.week{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.week header{padding:18px 20px 14px;border-bottom:1px solid var(--line)}
+.week header .wk{font-family:var(--head);font-weight:700;font-size:1.5rem}
+.week header .dt{font-family:var(--display);font-size:15px;color:var(--muted)}
+.week h4{font-size:1.05rem;font-weight:700;line-height:1.25;margin-top:10px}
+.slot{padding:14px 20px;border-bottom:1px dashed var(--line);font-size:16px;line-height:1.45}
+.slot:last-child{border:0}
+.slot .when{font-family:var(--display);font-size:14px;color:var(--muted);display:block;margin:6px 0 2px}
+.slot.liveb{background:var(--gold-soft)}
+.slot.dueb{background:#fcf7f6;margin-top:auto}
+.slot.dueb .tag{border-radius:8px;margin-bottom:4px}
+.slot b{font-family:var(--display)}
+.exams{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.exam{background:var(--plum);color:#fff;border-radius:var(--r);padding:22px 24px}
+.exam h3{margin:12px 0 4px;font-size:1.4rem}
+.exam .xd{margin:0;font-family:var(--display);color:var(--marigold);font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px;font-family:var(--display);font-size:15px;color:var(--muted)}
+
+/* modules */
+.mods{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.mod{display:grid;grid-template-columns:64px 1fr auto auto;gap:18px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);text-decoration:none}
+.mod:last-child{border:0}
+.mod:hover{background:#fdf9f8}
+.mod .no{font-family:var(--head);font-weight:700;font-size:1.7rem;color:var(--plum)}
+.mod .t{font-family:var(--head);font-weight:700;font-size:1.1rem;line-height:1.25}
+.mod .s{font-size:15.5px;color:var(--muted);display:block;font-family:var(--body);font-weight:400;margin-top:3px}
+.mod .open{font-family:var(--display);font-weight:700;font-size:15px;color:var(--plum);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--marigold);text-decoration-thickness:2px}
+.mod.zero,.mod.zero:hover{background:var(--gold-soft)}
+.wkrow{padding:10px 22px;background:#f6eceb;font-family:var(--display);font-weight:700;font-size:15px;border-bottom:1px solid var(--line)}
+
+/* tasks */
+.tasks{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.task{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.task .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.task .pct{font-family:var(--head);font-weight:700;font-size:2rem;color:var(--plum);white-space:nowrap}
+.task h3{margin-bottom:10px}
+.task p{font-size:16.5px}
+.task .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.note{background:var(--teal-soft);border-radius:var(--r);padding:18px 22px;margin-top:16px;font-size:16.5px}
+.note b{font-family:var(--display)}
+
+/* conference */
+.conf{background:var(--plum);color:#fff;margin-top:84px;padding:84px 0}
+.conf .head p{color:#f4e0dd}
+.strands{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+.strand{background:#fff;color:var(--ink);border-radius:var(--r);padding:24px;display:flex;flex-direction:column}
+.strand .who{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-family:var(--display);font-size:15px;color:var(--muted)}
+.strand h3{margin-bottom:10px;font-size:1.2rem;line-height:1.2}
+.strand p{font-size:16px}
+.strand details{margin:0 0 16px;font-size:15.5px}
+.strand summary{font-family:var(--display);font-weight:700;cursor:pointer;color:var(--plum)}
+.strand ol{margin:10px 0 0;padding-left:20px}
+.strand li{margin-bottom:6px}
+.strand .btn{margin-top:auto;text-align:center;font-size:15px;padding:11px 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two>*,.three>*{min-width:0}
+.panel code{overflow-wrap:anywhere}
+.panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:26px}
+.panel h3{margin-bottom:14px}
+.run{list-style:none;margin:0;padding:0;font-size:16px}
+.run li{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.run li:last-child{border:0}
+.run .tm{font-family:var(--display);font-weight:700;color:var(--marigold)}
+.rules{margin:0;padding-left:20px;font-size:16.5px}
+.rules li{margin-bottom:8px}
+.rub{width:100%;border-collapse:collapse;font-size:16px}
+.rub td{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.rub td:last-child{text-align:right;font-family:var(--display);font-weight:700;color:var(--marigold);width:56px}
+.rub tr:last-child td{border:0;font-family:var(--display);font-weight:700}
+.fine{margin:16px 0 0;font-size:16px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.12);padding:2px 7px;border-radius:6px}
+
+/* ---------- about, outcomes, the field ---------- */
+.about{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:start}
+.about .prose p{max-width:38em}
+.about .prose p:first-child{font-size:1.18rem;line-height:1.55}
+.aside{border-left:4px solid var(--marigold);padding:4px 0 4px 22px}
+.aside h3{font-size:1.1rem;margin-bottom:8px}
+.aside p{font-size:16.5px}
+.aside ul{margin:0 0 18px;padding-left:18px;font-size:16px}
+.aside li{margin-bottom:4px}
+.sub{font-size:1.45rem;font-weight:700;margin:52px 0 8px}
+.subp{color:var(--muted);max-width:44em;margin:0 0 22px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.level{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--plum);border-radius:var(--r);padding:22px 24px}
+.level .lv{font-family:var(--display);font-size:14px;font-weight:700;color:var(--muted)}
+.level h3{margin:4px 0 8px}
+.level p{margin:0;font-size:16.5px}
+.chain{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:20px 0 0;padding:0;font-family:var(--display);font-weight:700;font-size:15px}
+.chain li{background:var(--plum);color:#fff;padding:9px 16px;border-radius:999px;display:flex;align-items:center}
+.chain li:not(:last-child)::after{content:"";width:0;height:0;border:5px solid transparent;border-left:7px solid var(--marigold);margin-left:10px;margin-right:-8px}
+.chain li:last-child{background:var(--marigold);color:var(--plum)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;font-family:var(--display);font-size:14.5px}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:#fff}
+.clos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:1px solid var(--line)}
+.clos li{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.clos .n{font-family:var(--display);font-weight:700;font-size:14px;color:var(--plum);background:var(--gold-soft);border-radius:8px;padding:4px 0;text-align:center;align-self:start}
+.clos b{font-family:var(--head);font-size:1.08rem;display:block;margin-bottom:2px}
+.clos span{font-size:16px;color:#3d2c2e}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.theme{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+.theme .lv{font-family:var(--display);font-size:14px;font-weight:700;color:var(--muted)}
+.theme h3{font-size:1.12rem;line-height:1.25;margin:4px 0 10px}
+.theme ul{margin:0;padding-left:18px;font-size:15.5px;line-height:1.5}
+.theme li{margin-bottom:5px}
+.qs{margin:0;padding-left:26px;columns:2;column-gap:44px;font-size:16.5px}
+.qs li{break-inside:avoid;margin-bottom:12px;padding-left:4px}
+.qs li::marker{font-family:var(--display);font-weight:700;color:var(--plum)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:99px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:76px 1fr;gap:48px;padding:0 0 22px;position:relative}
+.tl li::before{content:"";position:absolute;left:93px;top:8px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--plum)}
+.tl li.pivot::before{background:var(--marigold)}
+.tl .yr{font-family:var(--head);font-weight:700;font-size:1.35rem;color:var(--plum);text-align:right;line-height:1.3}
+.tl b{font-family:var(--head);font-size:1.08rem;display:block}
+.tl span{font-size:16px;color:#3d2c2e;display:block;max-width:44em}
+.scholars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 36px}
+.scholars h3{font-size:1.05rem;padding-bottom:8px;border-bottom:2px solid var(--plum);margin-bottom:10px}
+.scholars ul{list-style:none;margin:0;padding:0;font-size:15.5px;line-height:1.45}
+.scholars li{padding:6px 0;border-bottom:1px solid var(--line)}
+.scholars li b{font-family:var(--display);font-weight:600;display:block}
+.scholars li span{color:var(--muted)}
+.bm{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.45;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.bm th{font-family:var(--display);font-size:14px;text-align:left;background:var(--plum);color:#fff;padding:12px 16px}
+.bm td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+.bm td:first-child{font-family:var(--display);font-weight:600;width:27%}
+.bm .loc{background:#fcf7f6;font-family:var(--display);font-weight:700;font-size:14px;color:var(--plum)}
+.bmnote{font-size:15px;color:var(--muted);margin:10px 0 0}
+.regs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+/* professor */
+.prof{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:start}
+.portrait{position:relative;margin:0 14px 14px 0}
+.portrait::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:3px solid var(--marigold);border-radius:var(--r)}
+.portrait img{position:relative;display:block;width:100%;height:auto;border-radius:var(--r);background:var(--plum)}
+.prof .role{font-family:var(--display);font-weight:600;color:var(--plum);margin:6px 0 18px}
+.prof h3.nm{font-size:1.9rem}
+.prof .bio p{max-width:40em}
+.creds{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:26px}
+.creds h4{font-family:var(--display);font-size:14px;font-weight:700;color:var(--muted);letter-spacing:0;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--plum)}
+.creds ul{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.45}
+.creds li{padding:7px 0;border-bottom:1px solid var(--line)}
+.creds li span{display:block;font-family:var(--display);font-size:14px;color:var(--muted)}
+
+/* profile */
+.profile{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.sheet h3{margin-bottom:14px}
+.fields{list-style:none;margin:0;padding:0;columns:2;column-gap:28px;font-size:16px}
+.fields li{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--line)}
+.steps{margin:0 0 22px;padding-left:22px}
+.steps li{margin-bottom:8px}
+.profile .note{margin-top:24px}
+
+/* readings */
+.read details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px}
+.read summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-family:var(--display);font-weight:700;font-size:1.15rem}
+.read summary::-webkit-details-marker{display:none}
+.read summary small{font-weight:400;font-size:15px;color:var(--muted)}
+.read summary::after{content:"+";font-size:1.6rem;font-weight:400;color:var(--plum);line-height:1}
+.read details[open] summary::after{content:"\2212"}
+.read ol{margin:0;padding:0 24px 18px 46px;font-size:16.5px}
+.read li{padding:10px 0;border-top:1px solid var(--line)}
+.read li a{font-family:var(--display);font-weight:700;font-size:15px;color:var(--plum);text-underline-offset:4px;text-decoration-color:var(--marigold);text-decoration-thickness:2px}
+.read .opt{font-family:var(--display);font-size:13.5px;color:var(--muted)}
+
+/* grading */
+.bars{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 26px}
+.bar{display:grid;grid-template-columns:minmax(220px,1.3fr) 2fr 56px;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.bar:last-child{border:0}
+.bar .nm{font-family:var(--head);font-weight:700;font-size:1.02rem;line-height:1.25}
+.bar .nm small{display:block;font-family:var(--body);font-weight:400;font-size:15px;color:var(--muted)}
+.bar .track{height:14px;background:#f6eceb;border-radius:999px;overflow:hidden}
+.bar .track i{display:block;height:100%;background:var(--plum);border-radius:999px}
+.bar.big .track i{background:var(--marigold)}
+.bar .v{font-family:var(--head);font-weight:700;font-size:1.3rem;text-align:right}
+.stds{columns:2;column-gap:40px;margin:14px 0 0;padding-left:20px;font-size:16.5px}
+.stds li{break-inside:avoid;margin-bottom:6px}
+
+/* policies */
+.pols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pol{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;font-size:16.5px}
+.pol h3{margin-bottom:12px}
+.pol ul{margin:0;padding-left:20px}
+.pol li{margin-bottom:8px}
+.pol b{font-family:var(--display)}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f6eceb;border-radius:10px;padding:10px 12px;margin:0 0 14px;font-family:var(--display);font-size:15px;word-break:break-all}
+.mail button{font-family:var(--display);font-weight:700;font-size:14px;border:0;background:var(--plum);color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+
+/* quote and footer */
+.quote{padding:96px 0}
+.quote blockquote{margin:0;max-width:22em;font-family:var(--head);font-weight:600;font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.16;letter-spacing:-.02em}
+.quote blockquote mark{background:linear-gradient(transparent 62%,var(--marigold) 62%);color:inherit}
+.quote cite{display:block;margin-top:20px;font-style:normal;font-family:var(--display);font-size:15px;color:var(--muted)}
+footer{background:var(--plum);color:#f1d9d6;padding:36px 0;font-size:15.5px}
+footer p{margin:0;max-width:52em}
+
+@media (max-width:920px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:48px}
+  .onion{justify-self:start;max-width:340px}
+  .facts .wrap{grid-template-columns:1fr 1fr}
+  .facts div{border:0;margin:0;padding:16px 12px 16px 0}
+  .prof,.creds,.about,.levels,.clos,.themes,.scholars,.regs,.start,.weeks,.exams,.tasks,.strands,.two,.profile,.pols{grid-template-columns:1fr}
+  .doc.first{grid-row:auto;min-height:0}
+  .doc.first .n{margin-bottom:28px}
+  .mod{grid-template-columns:44px 1fr;gap:6px 14px}
+  .mod .tag,.mod .open{grid-column:2;justify-self:start}
+  .bar{grid-template-columns:1fr 52px}
+  .bar .track{grid-column:1/-1;grid-row:2}
+  .portrait{max-width:260px}
+  .fields,.stds,.qs{columns:1}
+  .tl::before{left:63px}.tl li{grid-template-columns:48px 1fr;gap:34px}.tl li::before{left:57px}.tl .yr{font-size:1.05rem}
+  .bm thead{display:none}.bm,.bm tbody,.bm tr,.bm td{display:block;width:100%!important}.bm td{border-top:0;padding:4px 16px}.bm tr{border-top:1px solid var(--line);padding:10px 0}
+  section{padding-top:60px}
+  .nav .brand{display:none}
+  .nav ul{margin-left:-8px}
+}
+@media (max-width:480px){body{font-size:17px}.wrap{padding:0 16px}.facts .wrap{grid-template-columns:1fr}}
+
+/* ---------- additions for MAEEMNGT 2211 ---------- */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero.banner{padding:0}
+.hero.banner picture{display:block;max-width:1400px;margin:0 auto}
+.bannerimg{display:block;width:100%;height:auto}
+.hero.banner .wrap{display:block;padding-top:22px;padding-bottom:34px}
+.hero.banner .btns{justify-content:center}
+.hero.banner .mobtext{display:none}
+.hero.banner .lede{margin:10px 0 22px;font-size:1.05rem}
+.hero.banner .course{margin-bottom:0}
+@media (max-width:700px){.hero.banner .mobtext{display:block}.hero.banner .btns{justify-content:flex-start}.hero.banner .wrap{padding-top:18px}}
+
+
+.dom{width:100%;max-width:440px;justify-self:end}
+.dom text{font-family:var(--display);font-size:12.5px;fill:#fff;font-weight:600}
+.dom .cap{font-size:12px;fill:#f1d9d6;font-weight:400}
+.dom line{stroke:rgba(255,255,255,.28);stroke-width:2}
+.dom g{transform-origin:220px 205px;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.dom g:nth-of-type(2){animation-delay:.08s}.dom g:nth-of-type(3){animation-delay:.16s}.dom g:nth-of-type(4){animation-delay:.24s}.dom g:nth-of-type(5){animation-delay:.32s}.dom g:nth-of-type(6){animation-delay:.4s}
+@media (prefers-reduced-motion:reduce){.dom g{animation:none}}
+.slot .sub{font-family:var(--display);font-weight:700;font-size:14px;color:var(--plum);white-space:nowrap;text-underline-offset:3px;text-decoration-color:var(--marigold);text-decoration-thickness:2px}
+.week.now{border-color:var(--plum);box-shadow:0 0 0 2px var(--plum)}
+.week.now header .wk::after{content:"This week";font-family:var(--display);font-size:13px;font-weight:700;background:var(--marigold);color:var(--plum);padding:3px 10px;border-radius:999px;margin-left:10px;vertical-align:middle}
+.exam p{margin:8px 0 0;font-size:16px;color:#f8eae8}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.run.sm li{grid-template-columns:96px 1fr;font-size:15.5px}
+.panel .sm-note{font-size:15px;color:#f1d9d6;margin:12px 0 0}
+.conf h3.csub{font-size:1.45rem;margin:44px 0 18px}
+.strand .sub2{font-size:15px;color:var(--muted);margin:0 0 12px}
+.strand details{margin-bottom:0}
+.task .pct small{display:block;font-family:var(--display);font-size:13px;font-weight:600;color:var(--muted);text-align:right;line-height:1.2}
+.tbtns{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:18px}.tbtns .btn{font-size:15px;padding:10px 20px}
+.task .go{display:inline-block;font-family:var(--display);font-weight:700;font-size:15px;color:var(--plum);text-underline-offset:4px;text-decoration-color:var(--marigold);text-decoration-thickness:2px}
+.gradegrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gradegrid h3{margin:0 0 12px}
+.formula{font-family:var(--head);font-weight:700;font-size:1.25rem;color:var(--plum)}
+.scale{width:100%;border-collapse:collapse;font-size:16px;margin-top:10px}
+.scale td{padding:7px 0;border-bottom:1px solid var(--line)}
+.scale td:nth-child(2){font-family:var(--display);font-weight:700;text-align:center;width:70px}
+.scale td:last-child{text-align:right;color:var(--muted)}
+.themes .theme .dm{font-family:var(--display);font-size:13.5px;color:var(--plum);background:var(--gold-soft);border-radius:8px;padding:3px 9px;display:inline-block;margin-bottom:10px}
+.note a,.subp a,.head a{color:var(--plum);text-underline-offset:3px;text-decoration-color:var(--marigold);text-decoration-thickness:2px}
+@media (max-width:920px){.start .doc{grid-column:auto!important}.three,.gradegrid{grid-template-columns:1fr}.dom{justify-self:start;max-width:340px}}
+/* ---------- additions for BSED 2213 ---------- */
+.hero.banner .titleblock{text-align:center;max-width:50em;margin:0 auto}
+.hero.banner .titleblock .course{margin:0 0 8px}
+.hero.banner h1.ttl{font-size:clamp(2rem,4.4vw,3.2rem)}
+.hero.banner .titleblock .lede{margin:12px auto 24px;max-width:38em}
+@media (max-width:700px){.hero.banner .titleblock{text-align:left}}
+.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.term{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.term header{padding:18px 20px 14px;border-bottom:1px solid var(--line);background:#fcf7f6}
+.term header .wk{font-family:var(--display);font-size:14px;font-weight:700;color:var(--muted)}
+.term header h3{margin-top:4px}
+.wkslot{padding:14px 20px;border-bottom:1px dashed var(--line);font-size:16px;line-height:1.45}
+.wkslot:last-child{border:0}
+.wkslot .w{font-family:var(--display);font-weight:700;font-size:14px;color:var(--plum);display:block;margin-bottom:2px}
+.wkslot .out{display:block;font-family:var(--display);font-size:14px;color:var(--muted);margin-top:4px}
+.wkslot.ex{background:var(--plum);color:#fff;margin-top:auto}
+.wkslot.ex .w{color:var(--marigold)}
+.wkslot.ex b{font-family:var(--display)}
+.mod{grid-template-columns:64px 1fr auto auto}
+.mod .open+.open{margin-left:0}
+.mod .open.soft{color:var(--muted);text-decoration-color:var(--line)}
+.refs{margin:0;padding-left:22px;font-size:16.5px}
+.refs li{margin-bottom:12px;padding-left:2px}
+.consult{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:920px){.roadmap,.consult{grid-template-columns:1fr}.mod .open{grid-column:2;justify-self:start}}
+.mod{grid-template-columns:64px 1fr auto auto auto auto}
+.mod .tk{display:block;font-family:var(--display);font-weight:400;font-size:14.5px;color:var(--ink);margin-top:6px}
+.mod .tk b{font-weight:700}
+.mod .fn{display:block;font-family:var(--display);font-weight:400;font-size:14px;color:var(--muted);margin-top:3px}
+.mod .fn code{background:var(--gold-soft);color:var(--plum);font-size:13px;padding:2px 7px;border-radius:6px;overflow-wrap:anywhere}
+.mod .open.sbm{background:var(--plum);color:#fff;text-decoration:none;padding:7px 14px;border-radius:999px}
+.mod .open.sbm:hover{background:var(--plum-2)}
+.howsub{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--marigold);border-radius:var(--r);padding:22px 26px;margin-bottom:18px;font-size:16.5px}
+.howsub h3{margin-bottom:10px}
+.howsub ol{margin:0;padding-left:22px}
+.howsub li{margin-bottom:8px}
+.howsub code{background:var(--gold-soft);color:var(--plum);padding:2px 8px;border-radius:6px;overflow-wrap:anywhere}
+@media (max-width:920px){.mod{grid-template-columns:44px 1fr;row-gap:8px}.mod .open,.mod .open.sbm{grid-column:2;justify-self:start}.mod .no{grid-row:1;align-self:start}}
+
+/* further reading (weekly) */
+.mod .open.alt{color:var(--muted);text-decoration-color:var(--line)}
+.rintro{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;margin-bottom:28px;font-size:16.5px}
+.check{background:var(--gold-soft);border-radius:var(--r);padding:20px 24px;font-size:16px}
+.check h3{font-size:1.1rem;margin-bottom:8px}
+.check ul{margin:0;padding-left:18px}
+.check li{margin-bottom:4px}
+.rterm{border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px;background:var(--card);overflow:hidden}
+.rterm summary{list-style:none;cursor:pointer;padding:18px 22px;font-family:var(--head);font-weight:700;font-size:1.3rem;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.rterm summary::-webkit-details-marker{display:none}
+.rterm summary::after{content:"+";font-family:var(--display);color:var(--plum);font-size:1.4rem;line-height:1}
+.rterm[open] summary::after{content:"\2013"}
+.rterm summary span{font-family:var(--display);font-weight:600;font-size:14px;color:var(--muted);margin-left:auto}
+.rterm[open] summary{border-bottom:1px solid var(--line);background:#fdf9f8}
+.rgrid{padding:6px 22px 10px}
+.rblock{padding:18px 0;border-bottom:1px dashed var(--line);scroll-margin-top:80px}
+.rblock:last-child{border:0}
+.rblock h4{font-size:1.12rem;margin-bottom:10px}
+.rblock h4 span{display:inline-block;font-family:var(--display);font-size:13px;font-weight:700;background:var(--plum);color:#fff;border-radius:999px;padding:2px 10px;margin-right:10px;vertical-align:2px}
+.rl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.rl li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;background:#fff}
+.rl a{font-family:var(--head);font-weight:700;font-size:1.04rem;line-height:1.3;color:var(--plum);text-decoration-color:var(--marigold);text-underline-offset:3px}
+.rl .pub{font-family:var(--display);font-size:13.5px;color:var(--muted);margin:4px 0 6px}
+.rl .why{font-size:15.5px;line-height:1.5}
+@media (max-width:920px){.rintro{grid-template-columns:1fr}.rl{grid-template-columns:1fr}}
+@media print{.rterm{break-inside:avoid}details.rterm>div{display:block}}
+
+/* ===== Seasonal artistry (Christmas -> New Year -> Lunar New Year), added by assets/season.js ===== */
+.hero.has-season .wrap{position:relative;z-index:2}
+.season-layer{position:absolute;left:0;right:0;bottom:0;z-index:1;pointer-events:none;overflow:hidden}
+.season-snow{position:absolute;inset:0;width:100%;height:100%}
+.season-wave{position:absolute;top:0;left:0;right:0;height:44px}
+.season-wave svg{display:block}
+.season-wave .lt{animation:season-glow 3.2s ease-in-out infinite}
+.season-wave .lt:nth-of-type(3n){animation-delay:1.1s}
+.season-wave .lt:nth-of-type(3n+1){animation-delay:2.1s}
+@keyframes season-glow{0%,100%{opacity:1}50%{opacity:.4}}
+.season-bubble{position:relative;display:inline-block;margin:26px auto 16px;padding:9px 20px;border-radius:18px;background:#fffaf0;color:var(--plum);font-family:var(--display);font-size:15.5px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.season-bubble b{font-weight:700;margin-right:4px}
+.season-bubble span{color:#7a4a3a}
+.season-bubble::after{content:"";position:absolute;left:28px;bottom:-9px;border:10px solid transparent;border-bottom:0;border-top-color:#fffaf0}
+.season-lunar .season-bubble{background:#c8102e;color:#fff;border:1.5px solid #f2b705}
+.season-lunar .season-bubble span{color:#ffe7a3}
+.season-lunar .season-bubble::after{border-top-color:#c8102e}
+.season-tag{position:absolute;top:20px;width:168px;display:none}
+.season-tag-l{left:max(20px,calc((100% - 1180px)/2))}
+.season-tag-r{right:max(20px,calc((100% - 1180px)/2))}
+.season-tag .str{display:block;width:1.5px;height:26px;margin:0 auto;background:#f2b705}
+.season-tag .card{position:relative;background:#fdf1cf;color:#3a1218;border-radius:6px 6px 10px 10px;padding:18px 14px 12px;font-family:var(--display);font-size:13px;line-height:1.35;box-shadow:0 8px 20px rgba(0,0,0,.25);transform:rotate(-2deg)}
+.season-tag-r .card{transform:rotate(2deg)}
+.season-tag .card::before{content:"";position:absolute;top:6px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--plum);box-shadow:0 0 0 2px #f2b705}
+.season-tag .k{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a5a2b;margin-bottom:4px}
+.season-tag .w{display:block;font-family:var(--head);font-size:1.9rem;line-height:1.1;color:#9b1c2c}
+.season-tag .g{display:block;color:#5a3a30;margin-top:2px}
+.season-tag ol{margin:2px 0 6px;padding-left:16px}
+.season-tag li{margin-bottom:2px}
+.season-tag p{margin:0 0 6px}
+.season-tag .m{display:block;border-top:1px dashed #d8b980;padding-top:5px;font-size:11.5px;color:#8a5a2b}
+.season-lunar .season-tag .card{background:#c8102e;color:#fff4d6}
+.season-lunar .season-tag .card::before{background:#f2b705;box-shadow:0 0 0 2px #fff4d6}
+.season-lunar .season-tag .k,.season-lunar .season-tag .m{color:#ffd36b;border-color:#f2b705}
+.season-lunar .season-tag .g{color:#ffe7a3}
+.season-lunar .season-tag .w.fu{font-size:3rem;color:#f2b705;text-align:center;transform:rotate(180deg)}
+@media (min-width:1240px){.season-tag{display:block}}
+@media (max-width:700px){.season-bubble{font-size:14px;margin-top:22px}}
+@media (prefers-reduced-motion:reduce){.season-wave .lt{animation:none}}
+@media print{.season-layer,.season-bubble{display:none}}
+
+.start .doc .go2{display:block;margin-top:10px;font-family:var(--display,system-ui);font-weight:600;font-size:15.5px}
+.start .doc .go2 a{color:var(--plum,#5c0f1c);text-decoration:none;border-bottom:2px solid var(--marigold,#f2b705);padding-bottom:1px}
+.start .doc .go2 a:hover{color:#000}
+.start div.doc .go2:first-of-type{margin-top:auto}
+
+.season-tag .w.sm{font-size:1.25rem;line-height:1.2;margin:2px 0}
+.season-tag .w.cj{font-size:3rem;color:#f2b705;text-align:center}
+.mod .lk .open.alt{order:5}
+
+/* ---------- World Literature banner: title over the panorama ---------- */
+.hero.banner .stage{position:relative;max-width:1400px;margin:0 auto}
+.hero.banner .stage picture{max-width:none}
+.hero.banner .stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 46% 40% at 50% 47%,rgba(30,4,8,.72) 0%,rgba(30,4,8,.45) 45%,rgba(30,4,8,0) 78%)}
+.overlay{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 4%;transform:translateY(-3%)}
+.overlay .code{font-family:"Cinzel",Georgia,serif;font-weight:700;letter-spacing:.42em;padding-left:.42em;
+  font-size:clamp(.8rem,1.9vw,1.55rem);color:#fbe7a6;text-shadow:0 2px 6px rgba(0,0,0,.85);margin:0 0 .25em}
+.overlay .code::before,.overlay .code::after{content:"";display:inline-block;vertical-align:middle;width:clamp(18px,4vw,64px);height:1px;margin:0 .7em;
+  background:linear-gradient(90deg,rgba(242,183,5,0),#f2d27a,rgba(242,183,5,0))}
+.overlay .big{margin:0;font-family:"Cinzel Decorative","Cinzel",Georgia,serif;font-weight:900;line-height:1.02;letter-spacing:.02em;
+  font-size:clamp(1.9rem,6.6vw,5.6rem);
+  background:linear-gradient(180deg,#fff6d6 0%,#f7d77b 38%,#d79a1c 62%,#fbe3a0 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 2px rgba(40,6,10,.9)) drop-shadow(0 0 18px rgba(0,0,0,.55))}
+.overlay .tag{margin:.55em 0 0;font-family:var(--head);font-style:italic;color:#fff3dc;font-size:clamp(.78rem,1.6vw,1.3rem);text-shadow:0 2px 6px rgba(0,0,0,.9)}
+@media (max-width:700px){.hero.banner .stage::after{background:radial-gradient(ellipse 70% 52% at 50% 48%,rgba(30,4,8,.75),rgba(30,4,8,0) 85%)}}
+.mod.wl{grid-template-columns:64px minmax(0,1fr) minmax(0,1.05fr)}
+.mod .lk{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:flex-end}
+.mod .lk .open{grid-column:auto;justify-self:auto;white-space:nowrap}
+.mod .lk .sbm{order:9}
+@media (max-width:920px){.mod.wl{grid-template-columns:44px 1fr}.mod .lk{grid-column:2;justify-content:flex-start}}
+.mod .open.qz{background:var(--gold-soft)}
+.mod .open.vid{background:#f8efee}
+.texts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:8px}
+.texts a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;background:#fff}
+.texts a:hover{border-color:var(--plum-2)}
+.texts b{display:block;font-family:var(--head)}
+.texts span{display:block;font-size:15px;color:var(--muted)}
+/* ---------- deadlines and task buttons ---------- */
+.due{font-family:var(--display);font-size:13px;font-weight:700;color:var(--plum);background:var(--gold-soft);border:1px solid #ecd48a;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.mod .lk .act{order:9;display:inline-flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:flex-end}
+@media (max-width:920px){.mod .lk .act{justify-content:flex-start}}
+.mod .lk .open.task{background:#fff;color:var(--plum);text-decoration:none;padding:6px 14px;border-radius:999px;border:1.5px solid var(--plum)}
+.mod .lk .open.task:hover{background:var(--plum);color:#fff}
+.tpage .open,.pol .open{font-family:var(--display);font-weight:700;font-size:15px;color:var(--plum);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--marigold);text-decoration-thickness:2px}
+.tpage .open.alt{color:var(--muted);text-decoration-color:var(--line)}
+.mod{scroll-margin-top:84px}
+.mod:target{box-shadow:inset 0 0 0 3px var(--marigold)}
+.pol .open{display:inline-block;margin-top:12px}
+/* ---------- tasks page ---------- */
+.tpage{padding:56px 0 12px}
+.tterm{font-size:clamp(1.5rem,3vw,2rem);margin:44px 0 16px;color:var(--plum)}
+.tterm span{display:block;font-family:var(--display);font-size:14px;font-weight:600;color:var(--muted);letter-spacing:.04em;margin-top:4px}
+.tcard{background:var(--card,#fff);border:1px solid var(--line);border-radius:var(--r);padding:22px 26px;margin-bottom:18px;scroll-margin-top:84px}
+.tcard:target{box-shadow:0 0 0 3px var(--marigold)}
+.thd{display:flex;gap:16px;align-items:center;margin-bottom:6px}
+.thd .no{font-family:var(--display);font-weight:700;font-size:1.6rem;color:var(--marigold);min-width:2.2ch}
+.thd .wk{font-family:var(--display);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.thd h3{margin:2px 0 0}
+.tsec h4{font-size:1.05rem;margin:16px 0 6px;color:var(--plum)}
+.tsec ol{margin:0;padding-left:22px}.tsec li{margin-bottom:6px;font-size:16.5px}
+.tsec table{border-collapse:collapse;width:100%;max-width:560px;font-size:16px}
+.tsec td{padding:7px 0;border-bottom:1px solid var(--line)}
+.tsec td:last-child{text-align:right;font-family:var(--display);font-weight:700;color:var(--plum);width:5em}
+.tsec code{font-size:14.5px;word-break:break-all}
+.tft{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.tdue{font-size:15px;color:var(--muted);margin-right:auto}
+.tdue b{color:var(--plum);font-family:var(--display)}
+.tft .open.subm{background:var(--plum);color:#fff;text-decoration:none;padding:7px 14px;border-radius:999px}
+.tft .open.subm:hover{background:var(--plum-2)}
+.tjump{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px}
+.hero.banner h1.ttl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="index.html">HUM 3000</a>
+    <ul>
+      <li><a href="index.html">Course site</a></li>
+      <li><a href="#t-prelim">Prelim</a></li>
+      <li><a href="#t-midterm">Midterm</a></li>
+      <li><a href="#t-finals">Finals</a></li>
+      <li><a href="index.html#modules">Modules</a></li>
+    </ul>
+  </div>
+</nav>
+<main class="tpage"><div class="wrap">
+  <div class="head">
+    <h2>Module tasks</h2>
+    <p>The written task for every module in one place, with its steps, how it is scored and its deadline. Every task is individual work, saved as a PDF and uploaded with the module's <b>Submit task</b> button.</p>
+    <div class="tjump"><a class="open" href="#t-prelim">Prelim</a><a class="open" href="#t-midterm">Midterm</a><a class="open" href="#t-finals">Finals</a><a class="open alt" href="index.html#modules">Back to the modules</a></div>
+  </div>
+  <h2 class="tterm" id="t-prelim">Prelim<span>Classical worlds · Weeks 1–6</span></h2>
+  <article class="tcard" id="t-m01"><div class="thd"><span class="no">01</span><div><span class="wk">Week 1</span><h3>Introduction to the course</h3></div></div><div class="tsec"><h4>Reflective Journal · 300–400 words, individual</h4><ol><li>Look back at the syllabus walk-through and the three questions you wrote during Activity 2.</li><li>Write a 300–400 word journal entry answering this prompt: <i>“What do you hope to take away from this course by the end of the semester, and what is one policy or expectation from today’s orientation that you’ll need to be most intentional about following?”</i></li><li>Name at least one specific course outcome or policy from the syllabus and explain why it matters to you personally.</li><li>Close with one concrete habit you will practice to meet it.</li><li>Save your work as one PDF named <code>HUM3000_M01_ReflectiveJournal_Surname_FirstName.pdf</code> and upload it with <b>Submit task</b>. This is your own individual work.</li></ol><h4>How it is scored</h4><table><tr><td>Specific goals</td><td>35%</td></tr><tr><td>Reflection</td><td>35%</td></tr><tr><td>Organization</td><td>15%</td></tr><tr><td>Mechanics, including the 300–400 word count</td><td>15%</td></tr></table></div><div class="tft"><span class="tdue"><b>Deadline: Friday, 18 December 2026</b></span><a class="open subm" href="https://drive.google.com/drive/folders/1tsIWNU0w_v4_fmhz7fS_qy86tzq4dPqh" target="_blank" rel="noopener">Submit task</a><a class="open alt" href="index.html#m-01">Back to module</a></div></article>
+  <article class="tcard" id="t-m02"><div class="thd"><span class="no">02</span><div><span class="wk">Week 2</span><h3>Introduction to world literature</h3></div></div><div class="tsec"><h4>Reflective Essay · 300–500 words, individual</h4><ol><li>Start from the story you chose in the Warm-Up: a novel, film adaptation or folktale that was not originally written in English or set in the Philippines but still felt personal to you.</li><li>In 300–500 words, explain why or how that story became meaningful to you even though it began elsewhere. Use the module’s concepts: circulation, translation and cultural context.</li><li>End with one paragraph on how this kind of cross-cultural understanding could matter in your own future field (tourism, allied health or engineering).</li><li>Save your work as one PDF named <code>HUM3000_M02_ReflectiveEssay_Surname_FirstName.pdf</code> and upload it with <b>Submit task</b>. This is your own individual work.</li></ol><h4>How it is scored</h4><table><tr><td>Personal connection</td><td>25%</td></tr><tr><td>Use of module concepts</td><td>35%</td></tr><tr><td>Reflection on your field</td><td>25%</td></tr><tr><td>Mechanics and word count</td><td>15%</td></tr></table></div><div class="tft"><span class="tdue"><b>Deadline: Friday, 8 January 2027</b></span><a class="open subm" href="https://drive.google.com/drive/folders/1eqyRQnk7EJOGuqltAgtkWIhEIWL34g32" target="_blank" rel="noopener">Submit task</a><a class="open alt" href="index.html#m-02">Back to module</a></div></article>
+  <article class="tcard" id="t-m03"><div class="thd"><span class="no">03</span><div><span class="wk">Week 3</span><h3>Classical literature (Part 1): the Ancient Near East</h3></div></div><div class="tsec"><h4>Critical Analysis Paper · 500–750 words, individual</h4><ol><li>Choose ONE text from this module: <i>The Epic of Gilgamesh</i> or <i>The Tale of Sinuhe</i>.</li><li>Pick one central theme or literary technique, and one specific passage where the text develops it.</li><li>In 500–750 words, analyze that passage using the module’s skills: what is culturally specific and what is universal, what may change in translation, and how genre conventions shape it. Support every claim with details or quotations.</li><li>Place the text in the culture and era that produced it.</li><li>Close with one paragraph connecting your analysis to your own future field (tourism, allied health or engineering).</li><li>Save your work as one PDF named <code>HUM3000_M03_CriticalAnalysis_Surname_FirstName.pdf</code> and upload it with <b>Submit task</b>. This is your own individual work.</li></ol><h4>How it is scored</h4><table><tr><td>Textual evidence</td><td>25%</td></tr><tr><td>Analysis and interpretation</td><td>30%</td></tr><tr><td>Cultural and historical context</td><td>20%</td></tr><tr><td>Connection to your field</td><td>15%</td></tr><tr><td>Mechanics and word count</td><td>10%</td></tr></table></div><div class="tft"><span class="tdue"><b>Deadline: Friday, 8 January 2027</b></span><a class="open subm" href="https://drive.google.com/drive/folders/1p__AM2ANrg3qNuX2v3ugRre0uC1PkGst" target="_blank" rel="noopener">Submit task</a><a class="open alt" href="index.html#m-03">Back to module</a></div></article>
+  <article class="tcard" id="t-m04"><div class="thd"><span class="no">04</span><div><span class="wk">Week 4</span><h3>Classical literature (Part 2): Greece and Rome</h3></div></div><div class="tsec"><h4>Comparative Analysis · 600–800 words, individual</h4><ol><li>Choose one specific theme, scene type or literary technique that Homer’s <i>Odyssey</i> and Virgil’s <i>Aeneid</i> share. You may start from your Activity 1 sentence, but develop it much further.</li><li>Follow the four moves from the lecture: identify the shared point, describe how each text treats it fairly, analyze what the difference reveals, and draw a conclusion you could only reach by comparing both.</li><li>Before submitting, check your own draft with the self-review questions from Activity 2: is the point specific, are both texts represented fairly, and is the conclusion truly comparative?</li><li>Write 600–800 words and close with one paragraph connecting your insight to your own future field (tourism, allied health or engineering).</li><li>Save your work as one PDF named <code>HUM3000_M04_ComparativeAnalysis_Surname_FirstName.pdf</code> and upload it with <b>Submit task</b>. This is your own individual work.</li></ol><h4>How it is scored</h4><table><tr><td>Comparison point</td><td>20%</td></tr><tr><td>Fair representation of both texts</td><td>20%</td></tr><tr><td>Analysis and interpretation</td><td>30%</td></tr><tr><td>Connection to your field</td><td>15%</td></tr><tr><td>Mechanics and word count</td><td>15%</td></tr></table></div><div class="tft"><span class="tdue">Deadline: posted in your Teams class group</span><a class="open subm" href="https://drive.google.com/drive/folders/19PIjHLMVUaG9U51HSsxJzGRJsulCvXgG" target="_blank" rel="noopener">Submit task</a><a class="open alt" href="index.html#m-04">Back to module</a></div></article>
+  <article class="tcard" id="t-m05"><div class="thd"><span class="no">05</span><div><span class="wk">Week 5</span><h3>Classical literature (Part 3): South and East Asia</h3></div></div><div class="tsec"><h4>Synthesis Essay · 400–600 words, individual</h4><ol><li>Choose one pattern that runs across at least three of the six classical texts (Gilgamesh, Sinuhe, the Odyssey, the Aeneid, the Ramayana, the Analects). You may use role-bound duty, the good ruler or oral tradition, or propose your own.</li><li>State the pattern as one clear claim, and support it with a specific detail from each text you discuss.</li><li>Name at least one text or detail that complicates or resists the pattern, and explain how.</li><li>Write 400–600 words and close with one paragraph connecting the pattern to your own future field (tourism, allied health or engineering).</li><li>Save your work as one PDF named <code>HUM3000_M05_SynthesisEssay_Surname_FirstName.pdf</code> and upload it with <b>Submit task</b>. This is your own individual work.</li></ol><h4>How it is scored</h4><table><tr><td>Synthesis claim</td><td>25%</td></tr><tr><td>Textual evidence</td><td>25%</td></tr><tr><td>Honest complication</td><td>20%</td></tr><tr><td>Field connection</td><td>15%</td></tr><tr><td>Organization and mechanics</td><td>15%</td></tr></table></div><div class="tft"><span class="tdue">Deadline: posted in your Teams class group</span><a class="open subm" href="https://drive.google.com/drive/folders/1O_8VRECsb8eRroM42Mn_umZ2qQ0eckRc" target="_blank" rel="noopener">Submit task</a><a class="open alt" href="index.html#m-05">Back to module</a></div></article>
+  <h2 class="tterm" id="t-midterm">Midterm<span>Medieval to Romantic · Weeks 7–12</span></h2>
+  <article class="tcard" id="t-m07"><div class="thd"><span class="no">07</span><div><span class="wk">Week 7</span><h3>Medieval and Renaissance literature (Part 1)</h3></div></div><div class="tsec"><h4>Comparative Essay · 400–600 words, individual</h4><ol><li>Choose one specific passage from Dante’s <i>Inferno</i> and one from Shakespeare’s <i>Hamlet</i>. Your Activity sentences are a good starting point.</li><li>Name one stylistic contrast between them: source of authority, literary technique, or relationship to classical antiquity.</li><li>Using the three-stage method from the module, explain how that contrast reflects the shift from the Medieval to the Renaissance worldview.</li><li>Write 400–600 words and close with one paragraph on what the contrast suggests about following rules versus exercising judgment in your own field.</li><li>Save your work as one PDF named <code>HUM3000_M07_ComparativeEssay_Surname_FirstName.pdf</code> and upload it with <b>Submit task</b>. This is your own individual work.</li></ol><h4>How it is scored</h4><table><tr><td>Textual grounding</td><td>25%</td></tr><tr><td>Comparative clarity</td><td>30%</td></tr><tr><td>Worldview connection</td><td>20%</td></tr><tr><td>Organization</td><td>15%</td></tr><tr><td>Mechanics and word count</td><td>10%</td></tr></table></div><div class="tft"><span class="tdue">Deadline: posted in your Teams class group</span><a class="open subm" href="https://drive.google.com/drive/folders/1TEFc3FF7DjZS8LsAjz81XKo-WcEtNS9b" target="_blank" rel="noopener">Submit task</a><a class="open alt" href="index.html#m-07">Back to module</a></div></article>
+  <article class="tcard" id="t-m08"><div class="thd"><span class="no">08</span><div><span class="wk">Week 8</span><h3>Medieval and Renaissance literature (Part 2)</h3></div></div><div class="tsec"><h4>Comparative Study Paper · 600–800 words, individual</h4><ol><li>Write one specific, debatable claim that covers all four texts from Modules 7 and 8: Dante’s <i>Inferno</i>, Shakespeare’s <i>Hamlet</i>, Chaucer’s <i>Canterbury Tales</i> and Cervantes’ <i>Don Quixote</i>.</li><li>Support the claim with specific evidence from each of the four texts.</li><li>Test the claim against all four. Say which text complicates a simpler version of it (often Chaucer or Cervantes) and refine the claim to account for it.</li><li>Write 600–800 words and close with one paragraph on the lasting impact of Medieval and Renaissance ideas on how we think today.</li><li>Save your work as one PDF named <code>HUM3000_M08_ComparativeStudy_Surname_FirstName.pdf</code> and upload it with <b>Submit task</b>. This is your own individual work.</li></ol><h4>How it is scored</h4><table><tr><td>Comparative claim</td><td>25%</td></tr><tr><td>Textual evidence from all four texts</td><td>30%</td></tr><tr><td>Handles complication</td><td>20%</td></tr><tr><td>Historical context</td><td>15%</td></tr><tr><td>Mechanics and length</td><td>10%</td></tr></table></div><div class="tft"><span class="tdue">Deadline: posted in your Teams class group</span><a class="open subm" href="https://drive.google.com/drive/folders/1l5qxzbMjIeh4u8eghANAZ2nZpCEABsWB" target="_blank" rel="noopener">Submit task</a><a class="open alt" href="index.html#m-08">Back to module</a></div></article>
+  <article class="tcard" id="t-m09"><div class="thd"><span class="no">09</span><div><span class="wk">Week 9</span><h3>Enlightenment and Romantic literature (Part 1)</h3></div></div><div class="tsec"><h4>Point-of-Contact Essay · 400–600 words, individual</h4><ol><li>Find one specific point of contact between Voltaire’s <i>Candide</i> and Wordsworth’s poetry: a place where Wordsworth seems to answer or react to an Enlightenment assumption.</li><li>Build the whole essay around that point, giving the Enlightenment and the Romantic perspective equal depth.</li><li>Use specific, accurate evidence from both texts.</li><li>Write 400–600 words and close with one paragraph on how a similar shift (confident system-building versus self-critical correction) appears in your own field.</li><li>Save your work as one PDF named <code>HUM3000_M09_PointOfContact_Surname_FirstName.pdf</code> and upload it with <b>Submit task</b>. This is your own individual work.</li></ol><h4>How it is scored</h4><table><tr><td>Balanced representation</td><td>25%</td></tr><tr><td>Point of contact</td><td>30%</td></tr><tr><td>Use of textual evidence</td><td>25%</td></tr><tr><td>Organization</td><td>10%</td></tr><tr><td>Mechanics and word count</td><td>10%</td></tr></table></div><div class="tft"><span class="tdue">Deadline: posted in your Teams class group</span><a class="open subm" href="https://drive.google.com/drive/folders/1yz_FXQCrtbfoXtO5cgEPSpXgvEnNPxi4" target="_blank" rel="noopener">Submit task</a><a class="open alt" href="index.html#m-09">Back to module</a></div></article>
+  <article class="tcard" id="t-m10"><div class="thd"><span class="no">10</span><div><span class="wk">Week 10</span><h3>Enlightenment and Romantic literature (Part 2)</h3></div></div><div class="tsec"><h4>Social Impact Essay · 400–600 words, individual</h4><ol><li>Identify one specific way Mary Wollstonecraft’s <i>A Vindication of the Rights of Woman</i> has shaped modern thought, and one specific way Mary Shelley’s <i>Frankenstein</i> has.</li><li>Connect the two texts as a generational throughline, from Enlightenment reason to Romantic caution, following the structure in the module.</li><li>Focus on social impact, not plot summary, and support each point with specific evidence from both texts.</li><li>Write 400–600 words in an academic register.</li><li>Save your work as one PDF named <code>HUM3000_M10_SocialImpact_Surname_FirstName.pdf</code> and upload it with <b>Submit task</b>. This is your own individual work.</li></ol><h4>How it is scored</h4><table><tr><td>Social impact focus</td><td>30%</td></tr><tr><td>Synthesis of the two texts</td><td>25%</td></tr><tr><td>Textual evidence</td><td>20%</td></tr><tr><td>Organization</td><td>15%</td></tr><tr><td>Mechanics and word count</td><td>10%</td></tr></table></div><div class="tft"><span class="tdue">Deadline: posted in your Teams class group</span><a class="open subm" href="https://drive.google.com/drive/folders/1bKnEyczgd6ipyOAjdMezrq48na5tdyrL" target="_blank" rel="noopener">Submit task</a><a class="open alt" href="index.html#m-10">Back to module</a></div></article>
+  <article class="tcard" id="t-m11"><div class="thd"><span class="no">11</span><div><span class="wk">Week 11</span><h3>Review and synthesis for the Midterm</h3></div></div><div class="tsec"><h4>Midterm Review Synthesis · 300–400 words, individual</h4><ol><li>Choose one thread that runs across at least three of the eight Midterm texts (Dante, Shakespeare, Chaucer, Cervantes, Voltaire, Wordsworth, Wollstonecraft, Shelley).</li><li>State the thread as one precise claim.</li><li>Support it with one specific, accurate detail from each text you use.</li><li>Name the text that most complicates your claim and explain why. Write 300–400 words. This doubles as your written exam preparation.</li><li>Save your work as one PDF named <code>HUM3000_M11_ReviewSynthesis_Surname_FirstName.pdf</code> and upload it with <b>Submit task</b>. This is your own individual work.</li></ol><h4>How it is scored</h4><table><tr><td>Precise claim</td><td>35%</td></tr><tr><td>Textual evidence</td><td>35%</td></tr><tr><td>Complication</td><td>15%</td></tr><tr><td>Mechanics and word count</td><td>15%</td></tr></table></div><div class="tft"><span class="tdue">Deadline: posted in your Teams class group</span><a class="open subm" href="https://drive.google.com/drive/folders/1zdZA-4gVv2vtaAPGIb4K-300kH7j8wvI" target="_blank" rel="noopener">Submit task</a><a class="open alt" href="index.html#m-11">Back to module</a></div></article>
+  <h2 class="tterm" id="t-finals">Finals<span>Modern and global · Weeks 13–18</span></h2>
+  <article class="tcard" id="t-m13"><div class="thd"><span class="no">13</span><div><span class="wk">Week 13</span><h3>Modernism and Postmodernism (Part 1)</h3></div></div><div class="tsec"><h4>Mini-Research Paper · 500–700 words, individual</h4><ol><li>Choose either Kafka’s <i>The Metamorphosis</i> or Borges’ “The Garden of Forking Paths.”</li><li>Identify one specific formal or technical choice in it, such as an unexplained premise, an unreliable narrator or a nonlinear structure.</li><li>In 500–700 words, explain what that choice lets the text represent that a conventional narrative could not.</li><li>Decide whether the text is best read as Modernist, Postmodernist or transitional, using the module’s framework, and use accurate outside context where it helps. Cite any sources you use.</li><li>Save your work as one PDF named <code>HUM3000_M13_MiniResearch_Surname_FirstName.pdf</code> and upload it with <b>Submit task</b>. This is your own individual work.</li></ol><h4>How it is scored</h4><table><tr><td>Textual grounding</td><td>25%</td></tr><tr><td>Formal analysis</td><td>30%</td></tr><tr><td>Conceptual connection</td><td>20%</td></tr><tr><td>Research quality</td><td>15%</td></tr><tr><td>Mechanics and length</td><td>10%</td></tr></table></div><div class="tft"><span class="tdue">Deadline: posted in your Teams class group</span><a class="open subm" href="https://drive.google.com/drive/folders/1FYDeIHF-GwF7ysm5TAkWh9zLEc5jRxVu" target="_blank" rel="noopener">Submit task</a><a class="open alt" href="index.html#m-13">Back to module</a></div></article>
+  <article class="tcard" id="t-m14"><div class="thd"><span class="no">14</span><div><span class="wk">Week 14</span><h3>Modernism and Postmodernism (Part 2)</h3></div></div><div class="tsec"><h4>Comparative Research Essay · 500–700 words, individual</h4><ol><li>Find one reliable fact about the historical or biographical context of each of the four texts from Modules 13 and 14 (Kafka, Borges, Woolf, Vonnegut), and note your sources.</li><li>Write one specific, debatable claim that covers all four texts.</li><li>Support it with specific textual evidence from each text and with your cited research for each writer.</li><li>Test the claim against all four texts before you submit. Write 500–700 words.</li><li>Save your work as one PDF named <code>HUM3000_M14_ComparativeResearch_Surname_FirstName.pdf</code> and upload it with <b>Submit task</b>. This is your own individual work.</li></ol><h4>How it is scored</h4><table><tr><td>Comparative claim</td><td>25%</td></tr><tr><td>Textual evidence from all four texts</td><td>30%</td></tr><tr><td>Historical and biographical research, cited</td><td>20%</td></tr><tr><td>Organization</td><td>15%</td></tr><tr><td>Mechanics and word count</td><td>10%</td></tr></table></div><div class="tft"><span class="tdue">Deadline: posted in your Teams class group</span><a class="open subm" href="https://drive.google.com/drive/folders/1zn0zFheSVMwazWFPILbJc2K3wb6yvhdL" target="_blank" rel="noopener">Submit task</a><a class="open alt" href="index.html#m-14">Back to module</a></div></article>
+  <article class="tcard" id="t-m15"><div class="thd"><span class="no">15</span><div><span class="wk">Week 15</span><h3>Contemporary global literature</h3></div></div><div class="tsec"><h4>Creative Project with Written Statement · statement 300–400 words, individual</h4><ol><li>Choose one specific contemporary theme from Adichie’s <i>The Thing Around Your Neck</i> or Han Kang’s <i>The Vegetarian</i>.</li><li>Create a short original work on that theme in a written or visual form: a short story, a poem, a letter, a written monologue or script, or a comic or other visual piece. Ground it in specific, concrete detail.</li><li>Write a 300–400 word statement explaining your choice of theme and how your creative approach connects to the source text’s own way of representing it.</li><li>Put the work and the statement together in one PDF. Audio and video recordings are not accepted.</li><li>Save your work as one PDF named <code>HUM3000_M15_CreativeProject_Surname_FirstName.pdf</code> and upload it with <b>Submit task</b>. This is your own individual work.</li></ol><h4>How it is scored</h4><table><tr><td>Thematic specificity</td><td>25%</td></tr><tr><td>Creative execution</td><td>30%</td></tr><tr><td>Connection to the source texts</td><td>25%</td></tr><tr><td>Empathetic engagement</td><td>10%</td></tr><tr><td>Mechanics and statement length</td><td>10%</td></tr></table></div><div class="tft"><span class="tdue">Deadline: posted in your Teams class group</span><a class="open subm" href="https://drive.google.com/drive/folders/1CSZ0rU_Mf_XxE3v6Rxk7UPMo3JKMLel5" target="_blank" rel="noopener">Submit task</a><a class="open alt" href="index.html#m-15">Back to module</a></div></article>
+  <article class="tcard" id="t-m16"><div class="thd"><span class="no">16</span><div><span class="wk">Week 16</span><h3>Literature and global issues: war, migration and identity</h3></div></div><div class="tsec"><h4>Position Paper · 400–600 words, individual</h4><ol><li>Take a clear, debatable position on how well <i>The Kite Runner</i> and/or <i>The Sympathizer</i> represent war, migration and identity. Your Activity position is your starting point.</li><li>Support the position with specific textual evidence.</li><li>State the strongest opposing position fairly and answer it directly.</li><li>Write 400–600 words and close with one paragraph on how literature can, and cannot, adequately represent a global issue.</li><li>Save your work as one PDF named <code>HUM3000_M16_PositionPaper_Surname_FirstName.pdf</code> and upload it with <b>Submit task</b>. This is your own individual work.</li></ol><h4>How it is scored</h4><table><tr><td>Clarity of position</td><td>25%</td></tr><tr><td>Textual evidence</td><td>30%</td></tr><tr><td>Engagement with the counter-argument</td><td>25%</td></tr><tr><td>Reflection</td><td>10%</td></tr><tr><td>Mechanics and word count</td><td>10%</td></tr></table></div><div class="tft"><span class="tdue">Deadline: posted in your Teams class group</span><a class="open subm" href="https://drive.google.com/drive/folders/18jCLgB51wPsYXAuo6ArxfQqjtmhnsCpW" target="_blank" rel="noopener">Submit task</a><a class="open alt" href="index.html#m-16">Back to module</a></div></article>
+  <article class="tcard" id="t-m17"><div class="thd"><span class="no">17</span><div><span class="wk">Week 17</span><h3>Review and synthesis for the Final</h3></div></div><div class="tsec"><h4>Cross-Cluster Comparison · 300–400 words, individual</h4><ol><li>Choose two texts from different Final-term clusters that the course never paired directly, for example Kafka and Adichie, or Woolf and Nguyen.</li><li>State one precise comparative claim and support it with a specific detail from each text.</li><li>Connect the claim to one of the cross-cluster patterns in the module, and name one way your pairing complicates that pattern.</li><li>Write 300–400 words. This doubles as your written exam preparation.</li><li>Save your work as one PDF named <code>HUM3000_M17_CrossCluster_Surname_FirstName.pdf</code> and upload it with <b>Submit task</b>. This is your own individual work.</li></ol><h4>How it is scored</h4><table><tr><td>Precise claim</td><td>35%</td></tr><tr><td>Textual evidence</td><td>30%</td></tr><tr><td>Pattern connection</td><td>20%</td></tr><tr><td>Mechanics and word count</td><td>15%</td></tr></table></div><div class="tft"><span class="tdue">Deadline: posted in your Teams class group</span><a class="open subm" href="https://drive.google.com/drive/folders/15dpNB8ZipdnPUSbuAZOnaQHvW5zHNooR" target="_blank" rel="noopener">Submit task</a><a class="open alt" href="index.html#m-17">Back to module</a></div></article>
+  <p class="note"><b>Deadlines not shown yet</b> will be posted in your Teams class group and added here. If a date in a module or slide deck differs from this page, follow this page.</p>
+</div></main>
+<footer><div class="wrap">
+  <p>Class site maintained by Carlo S. Villalona, LPT, PhD, for HUM 3000 World Literature, College of Arts, Sciences and Education, UPHSD Molino Campus. It is not an official University website. Materials are for use in this class only.</p>
+</div></footer>
+</body>
+</html>
